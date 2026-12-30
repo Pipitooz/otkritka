@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом, любимая! ❤️</title>
+<style>
+  :root { --pink:#ff8eae; --deep:#8e4168; --cream:#fff8f2; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; overflow-x:hidden; display:grid; place-items:center;
+    padding:24px; color:#63364f; font-family: "Trebuchet MS", Arial, sans-serif;
+    background: radial-gradient(circle at 15% 15%,#fff5d9 0 8%,transparent 28%),
+                radial-gradient(circle at 85% 80%,#ffd9e7 0 10%,transparent 30%),
+                linear-gradient(135deg,#f8c9d8,#fce9df 48%,#d9e8f8);
+  }
+  .snow { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+  .flake { position:absolute; top:-20px; color:white; opacity:.8; animation:fall linear infinite; text-shadow:0 0 8px #fff; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
+  .card {
+    position:relative; z-index:1; width:min(100%,560px); padding:25px 24px 28px;
+    text-align:center; border:2px solid rgba(255,255,255,.8); border-radius:30px;
+    background:rgba(255,250,247,.88); box-shadow:0 22px 65px #9b557044;
+    backdrop-filter:blur(8px); overflow:hidden;
+  }
+  .ribbon { font-size:14px; letter-spacing:3px; text-transform:uppercase; color:#bd7291; font-weight:bold; }
+  h1 { margin:8px 0 5px; font-family:Georgia,serif; color:#b64e79; font-size:clamp(30px,7vw,43px); }
+  .subtitle { margin:0 0 18px; color:#a66b86; font-size:14px; }
+  .picture {
+    height:230px; display:grid; place-items:center; margin:0 auto 18px;
+    border-radius:24px; background:linear-gradient(145deg,#ffe4ec,#e7efff);
+    border:1px solid #fff; box-shadow:inset 0 0 30px #fff8; position:relative; overflow:hidden;
+  }
+  .emoji { font-size:clamp(82px,20vw,120px); filter:drop-shadow(0 8px 5px #9b557033); animation:bob 3s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-9px) rotate(2deg)} }
+  .spark { position:absolute; font-size:22px; animation:twinkle 2s ease-in-out infinite; }
+  .spark:nth-child(2){top:20px;left:28px}.spark:nth-child(3){top:35px;right:35px;animation-delay:.7s}
+  .spark:nth-child(4){bottom:24px;left:50px;animation-delay:1.2s}.spark:nth-child(5){bottom:28px;right:45px;animation-delay:.4s}
+  @keyframes twinkle { 50%{transform:scale(1.35) rotate(20deg);opacity:.55} }
+  .message { min-height:120px; display:flex; flex-direction:column; justify-content:center; }
+  .message h2 { margin:0 0 10px; font-family:Georgia,serif; color:#a94770; font-size:25px; }
+  .message p { margin:0 auto; max-width:440px; line-height:1.65; font-size:16px; }
+  .counter { margin:18px 0 12px; color:#c0849e; font-size:12px; letter-spacing:2px; }
+  button {
+    border:0; border-radius:999px; padding:14px 26px; cursor:pointer;
+    color:white; font-size:16px; font-weight:bold; letter-spacing:.3px;
+    background:linear-gradient(100deg,#f17fa4,#c56eaa); box-shadow:0 8px 18px #c56eaa55;
+    transition:transform .2s,box-shadow .2s;
+  }
+  button:hover { transform:translateY(-3px); box-shadow:0 12px 22px #c56eaa66; }
+  button:active { transform:scale(.97); }
+  .footer { margin-top:17px; font-family:Georgia,serif; font-style:italic; color:#bd7895; font-size:14px; }
+  .hearts { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .heart { position:absolute; bottom:-30px; animation:rise 3.8s ease-in forwards; font-size:20px; }
+  @keyframes rise { to { transform:translateY(-620px) rotate(25deg); opacity:0; } }
+  @media(max-width:420px){ .card{padding:21px 16px 24px}.picture{height:195px}.message p{font-size:15px} }
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="card">
+  <div class="hearts" id="hearts"></div>
+  <div class="ribbon">❄ особенное послание ❄</div>
+  <h1>С Новым годом!</h1>
+  <p class="subtitle">для самой-самой прекрасной девушки 💗</p>
+
+  <div class="picture" aria-live="polite">
+    <span class="spark">✨</span><span class="spark">⭐</span>
+    <span class="spark">❄️</span><span class="spark">💖</span>
+    <div class="emoji" id="emoji">🎄</div>
+  </div>
+
+  <section class="message" aria-live="polite">
+    <h2 id="heading">Моя любимая!</h2>
+    <p id="text">Пусть этот год будет таким же волшебным, как ты. Нажми на кнопочку - у меня для тебя ещё много нежностей! 💕</p>
+  </section>
+
+  <div class="counter" id="counter">ПОСЛАНИЕ 1 ИЗ 6</div>
+  <button id="next">Следующая нежность 💌</button>
+  <div class="footer">с любовью, для моей зайки ❤️</div>
+</main>
+<script>
+const slides = [
+  {emoji:"🎄", title:"Моя любимая!", text:"Пусть этот год будет таким же волшебным, как ты. Желаю тебе море улыбок, вкусностей из бургэр кынга, исполнения самых сладких мечт и миллионы поводов быть счастливой. Я очень при очень сильно тебя блюблю! 💕"},
+  {emoji:"🐱", title:"Котя-котёночек!", text:"Моя маленькая пушистая радость, пусть все тревоги обходят тебя стороной, а рядом всегда будут тепло, забота и обнимашки. Хочу укутывать тебя в любовь каждый день и чесать за ушком, даже если ушек не видно. 🥹"},
+  {emoji:"🐻", title:"Моя сладкая зайка!", text:"Желаю тебе столько счастья, чтобы оно не помещалось в ладошках, столько улыбок, чтобы щёчки уставали, и столько чудес, чтобы каждый день был маленьким праздником. И побольше моих целюлюев) 😘"},
+  {emoji:"💗", title:"Пипка моя ненаглядная!", text:"Ты моё самое милое чудо, моя радость и любимое солнышко. Спасибо, что ты есть. Обещаю и дальше блюбить тебя, смешить, поддерживать и обнимать так крепко, как только можно. 💞"},
+  {emoji:"🌙", title:"Моя котёна!", text:"Пусть сбывается даже то, о чём ты пока боишься мечтать. Пусть утро начинается с улыбки, дни будут добрыми, а вечера - уютными. А если вдруг станет грустно, помни: у тебя есть я и мои бесконечные обнимашки. 🫶"},
+  {emoji:"🥂", title:"За нас, любимая!", text:"Пусть впереди будет ещё много наших счастливых моментов, тёплых вечеров, глупых шуток, приключений и поцелуев. Я хочу встречать с тобой не только этот Новый год, но и много при много следующих. Блюблю тебя, моя заечка! С Новым годом, май дир(запомнил емаеее)! ❤️"}
+];
+let current = 0;
+const emoji = document.getElementById("emoji");
+const heading = document.getElementById("heading");
+const text = document.getElementById("text");
+const counter = document.getElementById("counter");
+const button = document.getElementById("next");
+function showSlide(index) {
+  const slide = slides[index];
+  emoji.style.animation = "none";
+  void emoji.offsetWidth;
+  emoji.textContent = slide.emoji;
+  emoji.style.animation = "";
+  heading.textContent = slide.title;
+  text.textContent = slide.text;
+  counter.textContent = `ПОСЛАНИЕ ${index + 1} ИЗ ${slides.length}`;
+  button.textContent = index === slides.length - 1 ? "Прочитать ещё раз 💞" : "Следующая нежность 💌";
+  burstHearts();
+}
+button.addEventListener("click", () => {
+  current = (current + 1) % slides.length;
+  showSlide(current);
+});
+function burstHearts() {
+  const layer = document.getElementById("hearts");
+  for(let i=0;i<9;i++){
+    const heart=document.createElement("span");
+    heart.className="heart";
+    heart.textContent=["💗","💕","💖","💘","❤️"][Math.floor(Math.random()*5)];
+    heart.style.left=(8+Math.random()*84)+"%";
+    heart.style.animationDelay=(Math.random()*.7)+"s";
+    layer.appendChild(heart);
+    setTimeout(()=>heart.remove(),4800);
+  }
+}
+const snow = document.getElementById("snow");
+for(let i=0;i<38;i++){
+  const f=document.createElement("span");
+  f.className="flake"; f.textContent=["❄","·","✧"][Math.floor(Math.random()*3)];
+  f.style.left=Math.random()*100+"%";
+  f.style.fontSize=(8+Math.random()*17)+"px";
+  f.style.animationDuration=(7+Math.random()*12)+"s";
+  f.style.animationDelay=(-Math.random()*15)+"s";
+  snow.appendChild(f);
+}
+</script>
+</body>
+</html>
